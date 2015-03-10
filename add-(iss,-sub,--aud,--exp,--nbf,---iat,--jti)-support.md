@@ -80,4 +80,16 @@ example_jwt = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJoZWxsbyI6IndvcmxkIiwiaWF0
 
 ```
 
+# for aud support
+
+```ruby
+
+example_payload = {"hello" => "world", "aud" => "url:pnd"}
+example_payload2 = {"hello" => "world", "aud" => ["url:pnd", "aud:yes"]}
+example_secret = 'secret'
+example_jwt = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJoZWxsbyI6IndvcmxkIiwiYXVkIjoidXJsOnBuZCJ9._gT5veUtNiZD7wLEC6Gd0-nkQV3cl1z8G0zXq8qcd-8'
+example_jwt2 = "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJoZWxsbyI6IndvcmxkIiwiYXVkIjpbInVybDpwbmQiLCJhdWQ6eWVzIl19.qNPNcT4X9B5uI91rIwbW2bIPTsp8wbRYW3jkZkrmqbQ"
+decoded_payload = JWT.decode(example_jwt, example_secret, true, {aud: "url:pnd"})
+decoded_payload2 = JWT.decode(example_jwt2, example_secret, true, {aud: "url:pnd"})
+```
 
