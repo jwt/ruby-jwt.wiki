@@ -7,6 +7,7 @@ example_jwt = 'eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJoZWxsbyI6IndvcmxkIiwiaXNz
 
 JWT.decode(example_jwt, example_secret, true, {iss: 'jwtiss'})
 ```
+
 or
 
 ```ruby
